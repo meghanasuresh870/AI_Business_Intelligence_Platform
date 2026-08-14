@@ -1,0 +1,10 @@
+streamlit
+pandas
+numpy
+sqlalchemy
+psycopg2-binary
+scikit-learn
+openpyxl
+matplotlib
+seaborn
+plotly
