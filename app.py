@@ -72,7 +72,22 @@ st.set_page_config(
     page_icon="🤖",
     layout="wide"
 )
+# =========================================================
+# PLATFORM HEADER
+# =========================================================
 
+#st.markdown(
+    #"""
+ #   # 📊 AI Business Intelligence Platform
+
+  #  ### 🚀 Smart Business Analytics Dashboard
+
+   # Analyze business performance, generate AI insights,
+    #predict future sales and support better business decisions.
+    #"""
+#)
+
+#st.markdown("---")
 
 # =========================================================
 # SESSION STATE
@@ -152,14 +167,20 @@ df = show_dataset_selector(
     st.session_state["company_id"]
 )
 
-
 if df is None or df.empty:
 
     st.warning(
-        "⚠️ Please upload or select a dataset."
+        "⚠️ No dataset selected yet. "
+        "Please upload a dataset below."
     )
 
-    st.stop()
+    #st.markdown("---")
+
+    #st.header("📂 Dataset Management")
+
+    #show_dataset_upload()
+
+    #st.stop()
 
 
 # =========================================================

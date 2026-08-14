@@ -45,12 +45,45 @@ def save_dataset(
     file_name
 ):
 
+    # =====================================================
+    # VALIDATE DATASET
+    # =====================================================
+
     if df is None or df.empty:
         raise ValueError(
             "Cannot save an empty dataset."
         )
 
+    # =====================================================
+    # DATABASE TRANSACTION
+    # =====================================================
+
     with engine.begin() as connection:
+
+        # =================================================
+        # CHECK FOR DUPLICATE DATASET
+        # =================================================
+
+        existing_dataset = connection.execute(
+            text("""
+                SELECT dataset_id
+                FROM datasets
+                WHERE company_id = :company_id
+                  AND file_name = :file_name
+                LIMIT 1
+            """),
+            {
+                "company_id": company_id,
+                "file_name": file_name
+            }
+        ).scalar()
+
+        if existing_dataset is not None:
+
+            raise ValueError(
+                f"Dataset '{file_name}' already exists "
+                f"for this company."
+            )
 
         # =================================================
         # CREATE DATASET RECORD

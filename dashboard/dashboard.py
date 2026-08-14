@@ -10,8 +10,8 @@ def show_header():
 
     st.write(
         "Analyze business performance, generate AI insights, "
-        "predict future sales and support business decisions."
-    )
+       "predict future sales and support business decisions."
+ )
 
 def sales_by_category_chart(df):
 

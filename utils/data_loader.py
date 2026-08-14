@@ -9,7 +9,7 @@ engine = get_engine()
 
 
 # =========================================================
-# GET COMPANY DATASETS
+# GET DATASETS FOR CURRENT COMPANY
 # =========================================================
 
 def get_company_datasets(company_id):
@@ -49,20 +49,28 @@ def get_company_datasets(company_id):
 
 
 # =========================================================
-# LOAD SELECTED DATASET FROM POSTGRESQL
+# LOAD DATASET FROM POSTGRESQL
 # =========================================================
 
 def load_dataset(dataset_id, company_id):
 
     with engine.connect() as connection:
 
+        # -------------------------------------------------
+        # IMPORTANT:
+        # Dataset must belong to the current company
+        # -------------------------------------------------
+
         result = connection.execute(
             text("""
-                SELECT data_row
-                FROM business_data
-                WHERE dataset_id = :dataset_id
-                  AND company_id = :company_id
-                ORDER BY row_id
+                SELECT bd.data_row
+                FROM business_data bd
+                INNER JOIN datasets d
+                    ON bd.dataset_id = d.dataset_id
+                WHERE bd.dataset_id = :dataset_id
+                  AND bd.company_id = :company_id
+                  AND d.company_id = :company_id
+                ORDER BY bd.row_id
             """),
             {
                 "dataset_id": dataset_id,
@@ -70,7 +78,10 @@ def load_dataset(dataset_id, company_id):
             }
         )
 
-        rows = [row[0] for row in result]
+        rows = [
+            row[0]
+            for row in result
+        ]
 
     if not rows:
         return pd.DataFrame()

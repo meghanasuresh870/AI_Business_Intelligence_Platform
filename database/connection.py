@@ -1,25 +1,27 @@
+import os
 from sqlalchemy import create_engine
-from urllib.parse import quote_plus
+from dotenv import load_dotenv
 
+load_dotenv()
 
-DB_USER = "postgres"
-DB_PASSWORD = "Megha@20"
-DB_HOST = "localhost"
-DB_PORT = "5432"
-DB_NAME = "ai_business_intelligence"
+DATABASE_URL = os.getenv("DATABASE_URL")
 
+if not DATABASE_URL:
+    raise ValueError("DATABASE_URL is not configured")
 
-encoded_password = quote_plus(DB_PASSWORD)
+# Neon URL usually starts with postgresql://
+# SQLAlchemy + psycopg2 requires postgresql+psycopg2://
+if DATABASE_URL.startswith("postgresql://"):
+    DATABASE_URL = DATABASE_URL.replace(
+        "postgresql://",
+        "postgresql+psycopg2://",
+        1
+    )
 
-
-DATABASE_URL = (
-    f"postgresql+psycopg2://"
-    f"{DB_USER}:{encoded_password}@"
-    f"{DB_HOST}:{DB_PORT}/{DB_NAME}"
+engine = create_engine(
+    DATABASE_URL,
+    pool_pre_ping=True
 )
-
-
-engine = create_engine(DATABASE_URL)
 
 
 def get_engine():
