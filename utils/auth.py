@@ -7,6 +7,10 @@ from database.connection import get_engine
 engine = get_engine()
 
 
+# =========================================================
+# PASSWORD HASHING
+# =========================================================
+
 def hash_password(password):
     """
     Convert plain password into a secure bcrypt hash.
@@ -22,6 +26,10 @@ def hash_password(password):
     return hashed.decode("utf-8")
 
 
+# =========================================================
+# PASSWORD VERIFICATION
+# =========================================================
+
 def verify_password(password, password_hash):
     """
     Check whether entered password matches stored hash.
@@ -36,22 +44,34 @@ def verify_password(password, password_hash):
     )
 
 
+# =========================================================
+# CREATE USER
+# =========================================================
+
 def create_user(
-    company_name,
-    full_name,
-    email,
-    password,
-    role="analyst"
+    company_name=None,
+    full_name=None,
+    email=None,
+    password=None,
+    role="analyst",
+    user_type="Other"
 ):
     """
-    Create a new company and its first user.
+    Create a new user.
+
+    Company/Organization is optional.
+    This allows students and individual users
+    to create accounts without a company.
     """
 
     password_hash = hash_password(password)
 
     with engine.begin() as connection:
 
+        # -------------------------------------------------
         # Check whether email already exists
+        # -------------------------------------------------
+
         existing_user = connection.execute(
             text("""
                 SELECT user_id
@@ -64,23 +84,38 @@ def create_user(
         ).fetchone()
 
         if existing_user:
+
             return False, "Email already registered."
 
-        # Create company
-        company_result = connection.execute(
-            text("""
-                INSERT INTO companies (company_name)
-                VALUES (:company_name)
-                RETURNING company_id
-            """),
-            {
-                "company_name": company_name
-            }
-        )
+        # -------------------------------------------------
+        # Create company only when provided
+        # -------------------------------------------------
 
-        company_id = company_result.scalar()
+        company_id = None
 
+        if company_name:
+
+            company_result = connection.execute(
+                text("""
+                    INSERT INTO companies (
+                        company_name
+                    )
+                    VALUES (
+                        :company_name
+                    )
+                    RETURNING company_id
+                """),
+                {
+                    "company_name": company_name
+                }
+            )
+
+            company_id = company_result.scalar()
+
+        # -------------------------------------------------
         # Create user
+        # -------------------------------------------------
+
         connection.execute(
             text("""
                 INSERT INTO users (
@@ -88,14 +123,16 @@ def create_user(
                     full_name,
                     email,
                     password_hash,
-                    role
+                    role,
+                    user_type
                 )
                 VALUES (
                     :company_id,
                     :full_name,
                     :email,
                     :password_hash,
-                    :role
+                    :role,
+                    :user_type
                 )
             """),
             {
@@ -103,12 +140,17 @@ def create_user(
                 "full_name": full_name,
                 "email": email,
                 "password_hash": password_hash,
-                "role": role
+                "role": role,
+                "user_type": user_type
             }
         )
 
     return True, "Account created successfully."
 
+
+# =========================================================
+# LOGIN USER
+# =========================================================
 
 def login_user(email, password):
     """
@@ -125,7 +167,8 @@ def login_user(email, password):
                     full_name,
                     email,
                     password_hash,
-                    role
+                    role,
+                    user_type
                 FROM users
                 WHERE email = :email
             """),
@@ -135,18 +178,29 @@ def login_user(email, password):
         ).mappings().fetchone()
 
     if not user:
+
         return None
+
+    # -----------------------------------------------------
+    # Verify password
+    # -----------------------------------------------------
 
     if not verify_password(
         password,
         user["password_hash"]
     ):
+
         return None
+
+    # -----------------------------------------------------
+    # Return authenticated user information
+    # -----------------------------------------------------
 
     return {
         "user_id": user["user_id"],
         "company_id": user["company_id"],
         "full_name": user["full_name"],
         "email": user["email"],
-        "role": user["role"]
+        "role": user["role"],
+        "user_type": user["user_type"]
     }

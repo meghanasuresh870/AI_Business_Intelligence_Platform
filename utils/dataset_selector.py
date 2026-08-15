@@ -1,8 +1,8 @@
 import streamlit as st
 
 from utils.database_loader import (
-    get_company_datasets,
-    load_dataset
+    get_user_datasets,
+    load_dataset,
 )
 
 
@@ -10,95 +10,234 @@ from utils.database_loader import (
 # DATASET SELECTOR
 # =========================================================
 
-def show_dataset_selector(company_id):
+def show_dataset_selector(user_id):
+    """
+    Display datasets uploaded by the currently
+    logged-in user.
 
-    # -----------------------------------------------------
-    # GET DATASETS FOR CURRENT COMPANY
-    # -----------------------------------------------------
+    Dataset ownership is based ONLY on user_id.
 
-    datasets = get_company_datasets(company_id)
+    Company ID is NOT required for dataset access.
+    This supports:
+        - Students
+        - Individual users
+        - Analysts
+        - Professionals
+        - Business users
+    """
 
-    if not datasets:
+    # =====================================================
+    # VALIDATE LOGIN
+    # =====================================================
+
+    if user_id is None:
 
         st.warning(
-            "⚠️ No datasets available for this company."
+            "⚠️ Please login to access your datasets."
         )
 
         return None
 
-    # -----------------------------------------------------
-    # CREATE DISPLAY OPTIONS
-    # -----------------------------------------------------
+    # =====================================================
+    # GET DATASETS FOR CURRENT USER
+    # =====================================================
 
-    dataset_options = {
-        dataset["dataset_id"]: (
-            f'{dataset["dataset_name"]} '
-            f'({dataset["row_count"]:,} rows)'
+    try:
+
+        datasets = get_user_datasets(
+            user_id=user_id
         )
-        for dataset in datasets
-    }
 
-    # -----------------------------------------------------
-    # DATASET SELECTBOX
-    # -----------------------------------------------------
+    except Exception as e:
+
+        st.error(
+            f"❌ Unable to retrieve your datasets: {e}"
+        )
+
+        return None
+
+    # =====================================================
+    # NO DATASETS
+    # =====================================================
+
+    if not datasets:
+
+        st.info(
+            "📂 No dataset available yet."
+        )
+
+        st.markdown(
+            """
+            ### 🚀 Get Started
+
+            Upload your own **CSV or Excel dataset**
+            using the upload section below.
+
+            You can use this platform as a:
+
+            - 🎓 Student
+            - 👨‍💻 Individual user
+            - 📊 Data Analyst
+            - 💼 Professional
+            - 🏢 Business user
+            """
+        )
+
+        return None
+
+    # =====================================================
+    # CREATE DATASET OPTIONS
+    # =====================================================
+
+    dataset_options = {}
+
+    for dataset in datasets:
+
+        dataset_id = dataset.get(
+            "dataset_id"
+        )
+
+        dataset_name = dataset.get(
+            "dataset_name",
+            "Unnamed Dataset"
+        )
+
+        if dataset_id is not None:
+
+            dataset_options[
+                dataset_id
+            ] = dataset_name
+
+    # =====================================================
+    # SAFETY CHECK
+    # =====================================================
+
+    if not dataset_options:
+
+        st.warning(
+            "⚠️ No valid datasets were found "
+            "for your account."
+        )
+
+        return None
+
+    # =====================================================
+    # DATASET SELECTION
+    # =====================================================
 
     selected_dataset_id = st.selectbox(
         "📊 Select Dataset",
-        options=list(dataset_options.keys()),
-        format_func=lambda dataset_id: dataset_options[dataset_id]
+        options=list(
+            dataset_options.keys()
+        ),
+        format_func=lambda dataset_id: (
+            dataset_options.get(
+                dataset_id,
+                "Dataset"
+            )
+        ),
+        key="selected_dataset_id",
     )
 
-    # -----------------------------------------------------
+    # =====================================================
     # LOAD SELECTED DATASET
-    # -----------------------------------------------------
+    # =====================================================
 
     try:
 
         df = load_dataset(
             dataset_id=selected_dataset_id,
-            company_id=company_id
+            user_id=user_id,
         )
-
-        if df is None or df.empty:
-
-            st.error(
-                "❌ Selected dataset is empty."
-            )
-
-            return None
-
-        # -------------------------------------------------
-        # SAVE SELECTED DATASET IN SESSION
-        # -------------------------------------------------
-
-        st.session_state["dataset_id"] = selected_dataset_id
-
-        # -------------------------------------------------
-        # DATASET INFORMATION
-        # -------------------------------------------------
-
-        selected_dataset = next(
-            (
-                dataset
-                for dataset in datasets
-                if dataset["dataset_id"] == selected_dataset_id
-            ),
-            None
-        )
-
-        if selected_dataset:
-
-            st.caption(
-                f"📁 {selected_dataset['file_name']}  |  "
-                f"📊 {selected_dataset['row_count']:,} rows"
-            )
-
-        return df
 
     except Exception as e:
 
         st.error(
-            f"❌ Error loading dataset: {e}"
+            f"❌ Error loading selected dataset: {e}"
         )
 
         return None
+
+    # =====================================================
+    # VALIDATE LOADED DATASET
+    # =====================================================
+
+    if df is None:
+
+        st.error(
+            "❌ The selected dataset could not be loaded."
+        )
+
+        return None
+
+    if df.empty:
+
+        st.error(
+            "❌ The selected dataset is empty."
+        )
+
+        return None
+
+    # =====================================================
+    # SAVE DATASET ID IN SESSION
+    # =====================================================
+
+    st.session_state[
+        "dataset_id"
+    ] = selected_dataset_id
+
+    # =====================================================
+    # FIND SELECTED DATASET INFORMATION
+    # =====================================================
+
+    selected_dataset = next(
+        (
+            dataset
+            for dataset in datasets
+            if dataset.get("dataset_id")
+            == selected_dataset_id
+        ),
+        None,
+    )
+
+    # =====================================================
+    # DISPLAY DATASET INFORMATION
+    # =====================================================
+
+    if selected_dataset:
+
+        file_name = selected_dataset.get(
+            "file_name"
+        )
+
+        if not file_name:
+
+            file_name = selected_dataset.get(
+                "dataset_name",
+                "Dataset"
+            )
+
+        row_count = selected_dataset.get(
+            "row_count"
+        )
+
+        if row_count is None:
+
+            row_count = len(df)
+
+        st.caption(
+            f"📁 {file_name} | "
+            f"📊 {int(row_count):,} rows"
+        )
+
+    else:
+
+        st.caption(
+            f"📊 {len(df):,} rows"
+        )
+
+    # =====================================================
+    # RETURN DATAFRAME
+    # =====================================================
+
+    return df

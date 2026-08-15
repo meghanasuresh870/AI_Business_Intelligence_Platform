@@ -39,11 +39,19 @@ def _make_json_safe(value):
 
 def save_dataset(
     df,
-    company_id,
     user_id,
     dataset_name,
     file_name
 ):
+    """
+    Save a dataset for the currently logged-in user.
+
+    Dataset ownership is based on uploaded_by (user_id).
+
+    Company ID is not used for dataset ownership.
+    This allows students, individual users, analysts,
+    professionals, and company users to upload datasets.
+    """
 
     # =====================================================
     # VALIDATE DATASET
@@ -54,6 +62,22 @@ def save_dataset(
             "Cannot save an empty dataset."
         )
 
+    if user_id is None:
+        raise ValueError(
+            "User authentication is required "
+            "to save a dataset."
+        )
+
+    if not dataset_name or not dataset_name.strip():
+        raise ValueError(
+            "Dataset name cannot be empty."
+        )
+
+    if not file_name or not file_name.strip():
+        raise ValueError(
+            "File name cannot be empty."
+        )
+
     # =====================================================
     # DATABASE TRANSACTION
     # =====================================================
@@ -61,19 +85,19 @@ def save_dataset(
     with engine.begin() as connection:
 
         # =================================================
-        # CHECK FOR DUPLICATE DATASET
+        # CHECK DUPLICATE DATASET FOR SAME USER
         # =================================================
 
         existing_dataset = connection.execute(
             text("""
                 SELECT dataset_id
                 FROM datasets
-                WHERE company_id = :company_id
+                WHERE uploaded_by = :user_id
                   AND file_name = :file_name
                 LIMIT 1
             """),
             {
-                "company_id": company_id,
+                "user_id": user_id,
                 "file_name": file_name
             }
         ).scalar()
@@ -82,7 +106,7 @@ def save_dataset(
 
             raise ValueError(
                 f"Dataset '{file_name}' already exists "
-                f"for this company."
+                f"for this user."
             )
 
         # =================================================
@@ -92,14 +116,12 @@ def save_dataset(
         result = connection.execute(
             text("""
                 INSERT INTO datasets (
-                    company_id,
                     uploaded_by,
                     dataset_name,
                     file_name,
                     row_count
                 )
                 VALUES (
-                    :company_id,
                     :uploaded_by,
                     :dataset_name,
                     :file_name,
@@ -108,9 +130,8 @@ def save_dataset(
                 RETURNING dataset_id
             """),
             {
-                "company_id": company_id,
                 "uploaded_by": user_id,
-                "dataset_name": dataset_name,
+                "dataset_name": dataset_name.strip(),
                 "file_name": file_name,
                 "row_count": len(df)
             }
@@ -133,18 +154,15 @@ def save_dataset(
                 text("""
                     INSERT INTO business_data (
                         dataset_id,
-                        company_id,
                         data_row
                     )
                     VALUES (
                         :dataset_id,
-                        :company_id,
                         CAST(:data_row AS JSONB)
                     )
                 """),
                 {
                     "dataset_id": dataset_id,
-                    "company_id": company_id,
                     "data_row": pd.Series(
                         row_data
                     ).to_json()

@@ -13,6 +13,7 @@ from utils.column_mapping import detect_business_columns
 from utils.column_detector import detect_columns
 from utils.dataset_profile import get_dataset_profile
 from utils.data_validator import validate_dataset
+from utils.database_loader import get_user_datasets
 
 
 # =========================================================
@@ -61,8 +62,17 @@ from utils.auth_ui import (
     show_signup,
     logout
 )
+st.markdown(
+    "<h1 style='text-align: center;'>📊 AI Business Intelligence Platform</h1>",
+    unsafe_allow_html=True
+)
 
-
+st.markdown(
+    "<p style='text-align: center;'>"
+    "Smart Business Analytics • AI Insights • Decision Support • Forecasting"
+    "</p>",
+    unsafe_allow_html=True
+)
 # =========================================================
 # PAGE CONFIG
 # =========================================================
@@ -132,7 +142,7 @@ st.sidebar.write(
 )
 
 st.sidebar.write(
-    f"Company ID: {st.session_state['company_id']}"
+    f"Company ID: {st.session_state['user_id']}"
 )
 
 
@@ -152,6 +162,30 @@ if st.sidebar.button("Logout"):
 selected_dynamic_forecast = None
 forecast_historical_data = None
 
+# =========================================================
+# USER PROFILE
+# =========================================================
+
+st.markdown("---")
+
+st.header("👤 User Profile")
+
+user_type = st.selectbox(
+    "Select User Type",
+    [
+        "Student",
+        "Data Analyst",
+        "Business User",
+        "Professional",
+        "Other"
+    ],
+    key="user_type"
+)
+
+st.caption(
+    "You can upload and analyze your own CSV or Excel dataset."
+)
+
 
 # =========================================================
 # DATASET SELECTION
@@ -159,32 +193,51 @@ forecast_historical_data = None
 
 st.markdown("---")
 
-st.header(
-    "📊 Dataset Selection"
-)
+st.header("📊 Dataset Selection")
 
 df = show_dataset_selector(
-    st.session_state["company_id"]
+    st.session_state["user_id"]
 )
-
-if df is None or df.empty:
-
-    st.warning(
-        "⚠️ No dataset selected yet. "
-        "Please upload a dataset below."
-    )
-
-    #st.markdown("---")
-
-    #st.header("📂 Dataset Management")
-
-    #show_dataset_upload()
-
-    #st.stop()
 
 
 # =========================================================
-# SELECTED DATASET INFO
+# NO DATASET HANDLING
+# =========================================================
+
+if df is None or df.empty:
+
+    st.info(
+        "📂 No dataset available yet."
+    )
+
+    st.markdown(
+        """
+        ### 🚀 Get Started
+
+        Upload your own **CSV or Excel dataset** below.
+
+        You do not need to be part of a company to use this platform.
+        Students, analysts, professionals, and business users can
+        upload and analyze their own datasets.
+        """
+    )
+
+    st.markdown("---")
+
+    st.header("📂 Upload Your Dataset")
+
+    show_dataset_upload()
+
+    # IMPORTANT:
+    # Stop execution here.
+    # Do not run len(df), df.shape, validation,
+    # cleaning, feature engineering, KPIs, charts, etc.
+
+    st.stop()
+
+
+# =========================================================
+# SELECTED DATASET INFORMATION
 # =========================================================
 
 st.write(
@@ -213,7 +266,6 @@ st.write(
 
 validation = validate_dataset(df)
 
-
 if not validation["valid"]:
 
     st.error(
@@ -224,31 +276,30 @@ if not validation["valid"]:
         "errors",
         []
     ):
-
         st.error(error)
 
     for warning in validation.get(
         "warnings",
         []
     ):
-
         st.warning(warning)
 
     st.stop()
 
 
-else:
+# =========================================================
+# VALIDATION WARNINGS
+# =========================================================
 
-    for warning in validation.get(
-        "warnings",
-        []
-    ):
+for warning in validation.get(
+    "warnings",
+    []
+):
+    st.warning(warning)
 
-        st.warning(warning)
-
-    st.success(
-        "✅ Dataset validation successful."
-    )
+st.success(
+    "✅ Dataset validation successful."
+)
 
 
 # =========================================================
@@ -258,7 +309,7 @@ else:
 st.markdown("---")
 
 st.header(
-    "📂 Dataset Management"
+    "📂 Upload Another Dataset"
 )
 
 show_dataset_upload()
@@ -294,7 +345,6 @@ except Exception as e:
     st.warning(
         f"⚠️ Feature engineering skipped: {e}"
     )
-
 
 # =========================================================
 # BUSINESS COLUMN DETECTION
@@ -1944,3 +1994,18 @@ if question:
         st.warning(
             f"⚠️ Unable to answer this question: {e}"
         )
+st.markdown("---")
+
+st.markdown(
+    """
+    <div style="text-align: center; padding: 20px;">
+        <p style="font-size: 14px;">
+            Developed by <strong>Meghana Kolla</strong>
+        </p>
+        <p style="font-size: 12px;">
+            AI Business Intelligence Platform
+        </p>
+    </div>
+    """,
+    unsafe_allow_html=True
+)
