@@ -157,16 +157,7 @@ def show_signup():
     # ROLE
     # -----------------------------------------------------
 
-    role = st.selectbox(
-        "Access Role",
-        [
-            "admin",
-            "manager",
-            "analyst"
-        ],
-        key="signup_role"
-    )
-
+    role = "student"
     # -----------------------------------------------------
     # CREATE ACCOUNT
     # -----------------------------------------------------

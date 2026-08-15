@@ -130,26 +130,21 @@ if not st.session_state["logged_in"]:
 
 
 # =========================================================
-# USER INFORMATION
-# =========================================================
-
-st.sidebar.success(
-    f"Welcome, {st.session_state['full_name']}"
-)
-
-st.sidebar.write(
-    f"Role: {st.session_state['role']}"
-)
-
-st.sidebar.write(
-    f"Company ID: {st.session_state['user_id']}"
-)
-
-
-if st.sidebar.button("Logout"):
-
-    logout()
-
+# USER INFORMATION 
+# ========================================================= 
+ 
+st.sidebar.success( 
+    f"Welcome, {st.session_state['full_name']}" 
+) 
+ 
+st.sidebar.write( 
+    f"Role: {st.session_state['role']}" 
+) 
+ 
+if st.sidebar.button("Logout"): 
+ 
+    logout() 
+ 
     st.stop()
 
 
