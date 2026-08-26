@@ -1,169 +1,176 @@
-# AI Business Intelligence & Decision Intelligence Platform
+# 📊 AI Business Intelligence Platform
 
-## 📊 Overview
+> **Smart Business Analytics • AI Insights • Decision Support • Forecasting**
 
-The **AI Business Intelligence & Decision Intelligence Platform** is a dynamic business analytics application designed to help organizations analyze business datasets, monitor key performance indicators, identify trends and anomalies, generate AI-driven insights, forecast future performance, and support data-driven business decisions.
+A web-based **AI Business Intelligence Platform** that allows users to upload their own business datasets, analyze business performance, discover actionable insights, detect anomalies, generate forecasts, and receive AI-assisted business recommendations.
 
-The platform supports **CSV and Excel datasets** and dynamically adapts its analysis based on the structure and available columns of the uploaded dataset.
+The platform is designed for **students, analysts, professionals, business users, and organizations** who want to turn raw business data into meaningful insights through an interactive dashboard.
 
-## 🚀 Key Features
+---
 
-* 🔐 User Authentication and Role-Based Access
-* 🏢 Company-Based Dataset Management
-* 📂 CSV and Excel Dataset Upload
-* 🗄️ PostgreSQL Database Integration
-* 📊 Dynamic Dataset Selection
-* 🧹 Automatic Data Validation and Processing
-* 🔍 Automatic Column Detection
-* 📈 Dynamic Business KPIs
-* 📊 Sales and Profit Analysis
-* 🌍 Category, Region and Dimension Analysis
-* 📅 Date-Based Business Analysis
-* 🏆 Top Product Analysis
-* 🚨 Dynamic Anomaly Detection
-* 🧠 AI Decision Support
-* 🔮 Sales Forecasting
-* 💬 Natural-Language Business Questions
-* 📊 Interactive Streamlit Dashboard
+## 🚀 Live Demo
 
-## 🛠️ Technology Stack
+🌐 **Streamlit Application:**
+https://ai-business-intelligence-platform20.streamlit.app/
 
-| Technology   | Purpose                          |
-| ------------ | -------------------------------- |
-| Python       | Core programming                 |
-| Streamlit    | Web application and dashboard    |
-| Pandas       | Data processing                  |
-| NumPy        | Numerical computation            |
-| Scikit-learn | Machine Learning and forecasting |
-| SQLAlchemy   | Database connectivity            |
-| PostgreSQL   | Data storage                     |
-| Matplotlib   | Data visualization               |
-| Seaborn      | Statistical visualization        |
-| Plotly       | Interactive visualization        |
-| OpenPyXL     | Excel file processing            |
+💻 **GitHub Repository:**
+https://github.com/meghanasuresh870/AI_Business_Intelligence_Platform
 
-## 🏗️ Project Structure
+---
 
-```text
-AI_Business_Intelligence_Platform/
-│
-├── assets/
-├── dashboard/
-├── data/
-├── database/
-├── frontend/
-├── models/
-├── notebooks/
-├── reports/
-├── tests/
-├── utils/
-│
-├── .streamlit/
-│   └── secrets.toml
-│
-├── .gitignore
-├── README.md
-├── requirements.txt
-├── app.py
-│
-└── test_*.py
-```
+## 🎯 Project Overview
 
-## 🔄 Application Workflow
+Traditional business analysis often requires users to manually clean datasets, calculate KPIs, create visualizations, identify trends, and interpret business performance.
 
-```text
-User Login
-    ↓
-Company Selection
-    ↓
-Upload Business Dataset
-    ↓
-PostgreSQL Database
-    ↓
-Select Dataset
-    ↓
-Automatic Data Validation
-    ↓
-Column Detection
-    ↓
-Dynamic KPI Analysis
-    ↓
-Business Visualizations
-    ↓
-Anomaly Detection
-    ↓
-AI Decision Support
-    ↓
-Sales Forecasting
-    ↓
-Business Questions & Insights
-```
+This platform brings these activities together into a single application.
 
-## 📂 Supported Datasets
+Users can:
 
-The platform is designed to work with different business datasets rather than a single hard-coded dataset.
+* Create an account and securely log in
+* Upload CSV or Excel datasets
+* Store datasets under their own user account
+* Validate and profile datasets
+* Automatically detect data structures
+* Clean and transform data
+* Generate dynamic KPIs
+* Analyze sales, profit, quantity, customers, and orders
+* Visualize business trends
+* Generate AI-powered business insights
+* Detect unusual changes and anomalies
+* Generate future forecasts
+* Receive decision-support recommendations
+* Ask business questions using the platform
+
+---
+
+## ✨ Key Features
+
+### 🔐 Authentication & User Management
+
+* User registration and login
+* Password hashing
+* Role-based user management
+* Session-based authentication
+* Logout functionality
+* User-specific dataset access
+
+### 📂 Dataset Management
+
+* Upload CSV files
+* Upload Excel (`.xlsx`) files
+* Dataset validation
+* Dataset preview
+* Dataset profiling
+* User-based dataset ownership
+* Dataset selection
+* Dataset storage in PostgreSQL
+* Duplicate dataset detection
+
+### 🧹 Data Processing
+
+The platform automatically performs data preparation tasks such as:
+
+* Data validation
+* Missing-value analysis
+* Duplicate detection
+* Date-column detection
+* Numeric-column detection
+* Categorical-column detection
+* Feature engineering
+* Business-column detection
+
+### 📊 Business Analytics
+
+The platform provides interactive analysis for:
+
+* Sales
+* Profit
+* Quantity
+* Customers
+* Orders
+* Categories
+* Regions
+* Products
+* Cities
+* Discounts
+* Time-based performance
+
+### 📈 Dynamic KPIs
+
+KPIs are generated dynamically according to the selected dataset.
 
 Examples include:
-
-* Superstore Sales Dataset
-* E-commerce Sales Dataset
-* Retail Sales Dataset
-* Online Retail Dataset
-* Custom business datasets
-
-The dashboard dynamically detects available date, numeric, and categorical columns and adjusts the analysis accordingly.
-
-## 🗄️ Database
-
-The application uses **PostgreSQL** for storing:
-
-* Companies
-* Users
-* Dataset information
-* Uploaded business data
-* Dataset ownership and relationships
-
-Business datasets are associated with a company and dataset ID, allowing users to upload and select different datasets independently.
-
-## 📊 Dynamic Analytics
-
-The platform automatically identifies relevant columns and generates business metrics such as:
 
 * Total Sales
 * Total Profit
 * Total Quantity
-* Customer Count
-* Order Count
+* Number of Customers
+* Number of Orders
 * Profit Margin
-* Category Performance
-* Regional Performance
-* Product Performance
+* Dataset Rows
+* Dataset Columns
 
-## 🚨 Anomaly Detection
+### 📊 Interactive Visualizations
 
-The platform performs dynamic month-to-month analysis on selected numerical metrics and identifies unusual changes using statistical analysis.
+The dashboard provides visual analysis including:
 
-## 🔮 Forecasting
+* Sales by Category
+* Sales by Region
+* Profit by Category
+* Monthly Sales Trends
+* Top Products by Sales
+* Dynamic business analysis
 
-The forecasting module uses available date and numerical metric columns to generate future business performance forecasts.
+### 🤖 AI Business Insights
 
-## 💡 AI Decision Support
+The platform automatically identifies important business patterns such as:
 
-The platform converts analytical results into business-oriented insights and recommendations, helping users identify:
+* Highest-performing category
+* Highest-performing region
+* Highest-profit region
+* Lowest-profit category
+* Average discount
+* Overall profit margin
+* Business performance observations
 
-* Strong-performing categories
-* High-performing regions
-* Low-performing segments
-* Profitability concerns
+### 🧠 AI Decision Support
+
+The decision-support module converts analytical results into understandable business recommendations.
+
+Examples include:
+
+* Strongest category
+* Weakest category
+* Strongest region
+* Region requiring attention
 * Discount-related observations
-* Areas requiring further investigation
+* Profit-margin recommendations
 
-## 💬 Business Questions
+### 🚨 Dynamic Anomaly Detection
 
-Users can ask natural-language business questions related to:
+Users can select:
+
+* Date column
+* Business metric
+
+The system detects unusual changes or patterns in the selected metric.
+
+### 🔮 Dynamic Forecasting
+
+The forecasting module supports:
+
+* Date-column selection
+* Metric selection
+* Future-period prediction
+* Forecast trend visualization
+
+The current dashboard demonstrates **6-month forecasting**.
+
+### 💬 Business Question Answering
+
+Users can ask business-related questions about:
 
 * Sales
-* Revenue
 * Profit
 * Customers
 * Orders
@@ -174,90 +181,489 @@ Users can ask natural-language business questions related to:
 * Anomalies
 * Business recommendations
 
-## ▶️ Running the Application Locally
+---
 
-### 1. Clone the repository
+## 🏗️ System Architecture
+
+```text
+                    ┌──────────────────────────┐
+                    │        User              │
+                    └────────────┬─────────────┘
+                                 │
+                                 ▼
+                    ┌──────────────────────────┐
+                    │   Streamlit Frontend     │
+                    │   Dashboard / UI         │
+                    └────────────┬─────────────┘
+                                 │
+             ┌───────────────────┼───────────────────┐
+             ▼                   ▼                   ▼
+      Authentication      Dataset Management   Analytics Layer
+             │                   │                   │
+             ▼                   ▼                   ▼
+       User Account       Upload / Validate      KPIs / EDA
+                           / Profile             AI Insights
+                                                   │
+                                                   ▼
+                                          Decision Support
+                                                   │
+                                                   ▼
+                                          Anomaly Detection
+                                                   │
+                                                   ▼
+                                             Forecasting
+                                 │
+                                 ▼
+                    ┌──────────────────────────┐
+                    │      PostgreSQL          │
+                    │       Database           │
+                    └──────────────────────────┘
+```
+
+---
+
+## 🛠️ Technology Stack
+
+### Frontend / Application
+
+* Python
+* Streamlit
+
+### Data Processing
+
+* Pandas
+* NumPy
+
+### Database
+
+* PostgreSQL
+* SQLAlchemy
+* Psycopg2
+
+### Machine Learning / Analytics
+
+* Scikit-learn
+* Statistical and analytical techniques
+* Time-series forecasting
+
+### Visualization
+
+* Streamlit charts
+* Matplotlib
+* Plotly / visualization libraries used by the application
+
+### Authentication
+
+* Password hashing
+* Session management
+* Role-based access
+
+### Deployment
+
+* GitHub
+* Streamlit Community Cloud
+* PostgreSQL database
+
+---
+
+## 📁 Project Structure
+
+```text
+AI_Business_Intelligence_Platform/
+│
+├── app.py
+│
+├── database/
+│   └── connection.py
+│
+├── models/
+│   ├── sales_forecasting.py
+│   └── dynamic_anomaly.py
+│
+├── utils/
+│   ├── ai_insights.py
+│   ├── auth.py
+│   ├── auth_ui.py
+│   ├── business_qa.py
+│   ├── column_detector.py
+│   ├── column_mapping.py
+│   ├── data_cleaner.py
+│   ├── data_validator.py
+│   ├── database_loader.py
+│   ├── dataset_manager.py
+│   ├── dataset_profile.py
+│   ├── dataset_selector.py
+│   ├── decision_engine.py
+│   ├── dynamic_kpi.py
+│   ├── feature_engineering.py
+│   └── upload_ui.py
+│
+├── requirements.txt
+├── README.md
+└── ...
+```
+
+> The exact project structure may evolve as additional features are developed.
+
+---
+
+# 📊 Dataset Guidelines
+
+## Supported File Types
+
+The platform currently supports:
+
+* `.csv`
+* `.xlsx`
+
+### Recommended Dataset Characteristics
+
+The platform is designed for **structured business datasets**.
+
+For the best results, datasets may contain some of the following columns:
+
+```text
+Date
+Sales
+Profit
+Quantity
+Category
+Sub-Category
+Region
+City
+Customer
+Product
+Discount
+Order
+```
+
+A dataset does **not** need to contain all these columns.
+
+The platform dynamically detects available columns and performs analysis based on the data provided.
+
+---
+
+## 📌 Recommended Dataset Types
+
+Users can experiment with datasets such as:
+
+### Retail / Superstore
+
+Examples:
+
+* Superstore Sales
+* Retail Sales
+* Store Sales
+
+### E-Commerce
+
+Examples:
+
+* Online Sales
+* Customer Orders
+* Product Sales
+* E-commerce Transactions
+
+### Business Performance
+
+Examples:
+
+* Regional Sales
+* Product Performance
+* Monthly Revenue
+* Profit Analysis
+
+### Customer Analytics
+
+Examples:
+
+* Customer Purchases
+* Customer Orders
+* Customer Segmentation Data
+
+### Financial / Business Data
+
+Examples:
+
+* Revenue datasets
+* Expense datasets
+* Profit/Loss datasets
+* Business transaction datasets
+
+---
+
+## 🧪 Tested Dataset
+
+The application has been tested using the **Superstore dataset** containing approximately:
+
+* 9,994 rows
+* 21 original columns
+
+The dataset includes business fields such as:
+
+* Sales
+* Profit
+* Category
+* Region
+* Quantity
+* Discount
+* Order Date
+* Ship Date
+* Product
+* Customer
+* City
+* State
+
+This dataset is a good example for demonstrating the platform's analytics capabilities.
+
+---
+
+# 🔒 Dataset & Security Precautions
+
+Please do **not** upload sensitive or confidential information.
+
+Avoid uploading:
+
+* Passwords
+* API keys
+* Authentication tokens
+* Bank account information
+* Credit/debit card information
+* Highly sensitive personal information
+* Confidential company information
+* Private customer records
+
+Use anonymized or publicly available datasets whenever possible.
+
+---
+
+# ⚙️ Installation
+
+## 1. Clone the Repository
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
+git clone https://github.com/meghanasuresh870/AI_Business_Intelligence_Platform.git
+```
+
+```bash
 cd AI_Business_Intelligence_Platform
 ```
 
-### 2. Create and activate a virtual environment
+---
+
+## 2. Create a Virtual Environment
+
+### Windows
 
 ```bash
 python -m venv venv
 ```
 
-Windows:
+Activate it:
 
-```powershell
+```bash
 venv\Scripts\activate
 ```
 
-### 3. Install dependencies
+### macOS / Linux
+
+```bash
+python3 -m venv venv
+```
+
+```bash
+source venv/bin/activate
+```
+
+---
+
+## 3. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Configure database credentials
+---
 
-Create:
+# 🗄️ Database Configuration
 
-```text
-.streamlit/secrets.toml
-```
+The application uses **PostgreSQL** for persistent storage.
 
-Add the required PostgreSQL connection details.
+Database connection settings should be stored securely using environment variables or Streamlit secrets.
 
-### 5. Run the application
+Do not commit passwords, database credentials, API keys, or other secrets to GitHub.
+
+---
+
+# ▶️ Run the Application Locally
+
+After configuring the database:
 
 ```bash
 streamlit run app.py
 ```
 
-## 🧪 Testing
-
-The project includes tests for important application components such as:
-
-* Authentication
-* Database connectivity
-* Dataset loading
-* Dataset validation
-* Column detection
-* Dynamic KPI calculations
-* Multiple dataset analysis
-
-Example:
-
-```bash
-python test_database.py
-```
-
-## 🔒 Security
-
-Sensitive credentials should never be committed to GitHub.
-
-The following files are excluded using `.gitignore`:
-
-```text
-.streamlit/secrets.toml
-.env
-venv/
-__pycache__/
-```
-
-## 🎯 Project Goal
-
-The goal of this project is to build a **dynamic, scalable and intelligent business analytics platform** that can analyze different business datasets without relying on a hard-coded dashboard.
-
-## 👩‍💻 Author
-
-**Meghana Kolla**
-
-BCA | Data Analytics | Data Science
+The application will open in your browser.
 
 ---
 
-⭐ If you find this project useful, consider giving the repository a star.
+# 🌐 Deployment
+
+The project is deployed using:
+
+* GitHub for source-code management
+* Streamlit Community Cloud for application hosting
+* PostgreSQL for database storage
+
+### Live Application
+
+https://ai-business-intelligence-platform20.streamlit.app/
+
+---
+
+# 🔄 Application Workflow
+
+```text
+User Registration / Login
+          ↓
+User Dashboard
+          ↓
+Upload Dataset
+          ↓
+Dataset Validation
+          ↓
+Dataset Profiling
+          ↓
+Data Cleaning
+          ↓
+Feature Engineering
+          ↓
+Dynamic KPI Generation
+          ↓
+Business Analytics
+          ↓
+AI Insights
+          ↓
+Anomaly Detection
+          ↓
+Decision Support
+          ↓
+Forecasting
+          ↓
+Business Question Answering
+```
+
+---
+
+# 🔐 User-Based Dataset Management
+
+Datasets are associated with the **user who uploaded them**.
+
+The current architecture does not require company-based dataset ownership.
+
+This allows:
+
+* Students to use personal datasets
+* Individual analysts to upload datasets
+* Professionals to analyze business data
+* Different users to maintain their own datasets
+
+A logged-in user can access datasets belonging to that user.
+
+---
+
+# 📈 Example Business Insights
+
+Using a suitable business dataset, the platform can identify insights such as:
+
+```text
+Highest Sales Category
+Highest Profit Category
+Best Performing Region
+Lowest Profit Category
+Average Discount
+Overall Profit Margin
+Top Products
+Top Cities
+Sales Trends
+Unusual Metric Changes
+Future Sales Forecast
+```
+
+---
+
+# 🎯 Project Objectives
+
+The main objectives of this project are to:
+
+1. Simplify business data analysis.
+2. Reduce manual data-processing effort.
+3. Provide dynamic business KPIs.
+4. Generate understandable AI-assisted insights.
+5. Detect unusual business patterns.
+6. Support future sales forecasting.
+7. Provide actionable business recommendations.
+8. Allow users to analyze their own datasets.
+
+---
+
+# 🚀 Future Enhancements
+
+Possible future improvements include:
+
+* Advanced machine-learning models
+* More forecasting algorithms
+* Natural-language analytics
+* Automated report generation
+* PDF / Excel report export
+* Email alerts
+* Advanced dashboards
+* More anomaly-detection techniques
+* Advanced customer segmentation
+* Recommendation systems
+* Cloud-scale data processing
+* Additional database and authentication enhancements
+
+---
+
+# 📸 Screenshots
+
+Add screenshots of the following sections to showcase the project:
+
+1. Login / Signup
+2. Dashboard
+3. Dataset Upload
+4. Dataset Profile
+5. KPI Dashboard
+6. Business Charts
+7. AI Insights
+8. Decision Support
+9. Anomaly Detection
+10. Forecasting
+11. Business Q&A
+
+---
+
+# 👩‍💻 Author
+
+**Meghana Kolla**
+
+AI / Data Analytics Project
+
+---
+
+## ⭐ Project Links
+
+🌐 **Live Demo:**
+https://ai-business-intelligence-platform20.streamlit.app/
+
+💻 **GitHub:**
+https://github.com/meghanasuresh870/AI_Business_Intelligence_Platform
+
+---
+
+## 📜 License
+
+This project is developed for educational, portfolio, and demonstration purposes.
+
+```
